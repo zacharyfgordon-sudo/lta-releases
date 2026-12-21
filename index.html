@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<title>LTA</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root { --ink: #1d1d1f; --soft: #6e6e73; --bg: #f5f5f7; --card: #fff; --line: #d2d2d7; --accent: #0b6b53; --on-accent: #fff; --err: #c4161c; }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink: #f5f5f7; --soft: #a1a1a6; --bg: #161617; --card: #242426; --line: #48484a; --accent: #4fc3a1; --on-accent: #06251c; --err: #ff8a84; }
+  }
+  body { font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; color: var(--ink); background: var(--bg); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
+  form { width: 100%; max-width: 340px; padding: 36px 32px; background: var(--card); border-radius: 18px; }
+  h1 { font-size: 30px; letter-spacing: -.02em; margin-bottom: 20px; }
+  label { display: block; font-size: 14px; color: var(--soft); margin-bottom: 6px; }
+  input[type=password], button { width: 100%; font: inherit; font-size: 17px; padding: 11px 14px; border-radius: 10px; }
+  input[type=password] { color: var(--ink); background: transparent; border: 1px solid var(--line); }
+  button { margin-top: 12px; border: 0; background: var(--accent); color: var(--on-accent); font-weight: 600; cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  #err { color: var(--err); font-size: 14px; min-height: 20px; margin-top: 10px; }
+</style>
+</head>
+<body>
+<form id="gate">
+  <h1>LTA</h1>
+  <input type="text" name="username" autocomplete="username" value="LTA" hidden>
+  <label for="pw">Password</label>
+  <input type="password" id="pw" autocomplete="current-password" autofocus required>
+  <button>Open</button>
+  <div id="err" role="alert"></div>
+</form>
+<script>
+const SALT = "QghXdW6z8CNGlOxx6+Y4ZA==", DATA = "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";
+const bytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function unlock(pw) {
+  const material = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
+  const key = await crypto.subtle.deriveKey({ name: "PBKDF2", salt: bytes(SALT), iterations: 600000, hash: "SHA-256" },
+    material, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+  const raw = bytes(DATA);
+  return new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: raw.slice(0, 12) }, key, raw.slice(12)));
+}
+async function attempt(pw, quiet) {
+  let html;
+  try { html = await unlock(pw); } catch {
+    if (!quiet) document.getElementById("err").textContent = "Wrong password. Try again.";
+    return;
+  }
+  sessionStorage.setItem("lta-gate", pw);
+  document.open(); document.write(html); document.close();
+}
+document.getElementById("gate").addEventListener("submit", e => { e.preventDefault(); attempt(document.getElementById("pw").value, false); });
+const saved = sessionStorage.getItem("lta-gate");
+if (saved) attempt(saved, true);
+</script>
+</body>
+</html>
