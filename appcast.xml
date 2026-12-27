@@ -6,6 +6,14 @@
     <language>en</language>
     <item>
       <title>LTA 0.1</title>
+      <pubDate>Sun, 27 Dec 2026 03:22:47 +0000</pubDate>
+      <sparkle:version>2612262222</sparkle:version>
+      <sparkle:shortVersionString>0.1</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <enclosure url="https://github.com/zacharyfgordon-sudo/lta-releases/releases/download/v0.1-2612262222/LTA-0.1-2612262222.zip" sparkle:edSignature="NjZybjdWCXzuPsf2PNQEqEWf07T1NUZEkokOHMsl7ABoS2Ub4TB/BWtd4fAzeq/3XjUpubLs3hqcmquK89ckCA==" length="2183987" type="application/octet-stream"/>
+    </item>
+    <item>
+      <title>LTA 0.1</title>
       <pubDate>Sun, 27 Dec 2026 03:19:37 +0000</pubDate>
       <sparkle:version>2612262219</sparkle:version>
       <sparkle:shortVersionString>0.1</sparkle:shortVersionString>
